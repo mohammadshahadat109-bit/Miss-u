@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Missing You — Seyoung & Suin Ma'am</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000}
+body{
+  display:flex;align-items:center;justify-content:center;
+  font-family:Georgia,"Times New Roman",serif;
+  background:#000;
+}
+.scene{
+  position:relative;width:min(100vw,56.25vh);height:min(100vh,177.777vw);
+  max-width:720px;max-height:1280px;overflow:hidden;background:#000;
+}
+.glow{
+  position:absolute;left:50%;top:38%;
+  width:48%;height:30%;transform:translate(-50%,-50%);
+  background:radial-gradient(ellipse,rgba(130,0,30,.30) 0%,rgba(80,0,20,.16) 35%,transparent 72%);
+  filter:blur(15px);animation:pulse 3.5s ease-in-out infinite;
+}
+@keyframes pulse{50%{opacity:.65;transform:translate(-50%,-50%) scale(1.1)}}
+
+.rose-wrap{
+  position:absolute;left:50%;top:40%;
+  width:220px;height:290px;transform:translate(-50%,-50%);
+}
+.stem{
+  position:absolute;left:50%;top:42%;width:5px;height:145px;
+  background:linear-gradient(90deg,#0b4a24,#1b8b45,#063518);
+  border-radius:5px;transform:translateX(-50%);
+  box-shadow:0 0 5px rgba(20,150,70,.3);
+}
+.leaf{
+  position:absolute;width:62px;height:23px;background:linear-gradient(135deg,#0b6b32,#21a955,#06401f);
+  border-radius:100% 0 100% 0;opacity:0;
+}
+.leaf.l1{left:38px;top:57%;transform:rotate(-12deg);animation:leafIn 1s 2.7s forwards}
+.leaf.l2{right:37px;top:66%;transform:scaleX(-1) rotate(-12deg);animation:leafIn 1s 3s forwards}
+@keyframes leafIn{to{opacity:1}}
+
+.bud{
+  position:absolute;left:50%;top:30%;width:72px;height:92px;
+  transform:translateX(-50%);opacity:0;animation:budIn 1.7s .4s forwards;
+}
+@keyframes budIn{0%{opacity:0;transform:translateX(-50%) scale(.35)}60%{opacity:1}100%{opacity:1;transform:translateX(-50%) scale(1)}}
+
+.petal{
+  position:absolute;left:50%;bottom:7px;width:52px;height:72px;
+  border-radius:50% 50% 42% 42%;transform-origin:50% 100%;
+  background:radial-gradient(circle at 45% 35%,#9c001e 0,#610016 45%,#240008 100%);
+  box-shadow:inset 0 0 10px rgba(255,20,55,.16),0 0 8px rgba(120,0,20,.2);
+}
+.p1{transform:translateX(-50%) rotate(-34deg);z-index:1}
+.p2{transform:translateX(-50%) rotate(-20deg) scale(.95);z-index:2}
+.p3{transform:translateX(-50%) rotate(0deg) scale(.9);z-index:3}
+.p4{transform:translateX(-50%) rotate(20deg) scale(.95);z-index:2}
+.p5{transform:translateX(-50%) rotate(34deg);z-index:1}
+.p6{width:44px;height:63px;transform:translateX(-50%) translateY(7px) rotate(-10deg);z-index:4}
+.p7{width:44px;height:63px;transform:translateX(-50%) translateY(7px) rotate(10deg);z-index:4}
+.p8{width:37px;height:55px;transform:translateX(-50%) translateY(13px);z-index:5}
+
+.bloom{
+  position:absolute;left:50%;top:30%;width:165px;height:115px;
+  transform:translate(-50%,-50%) scale(.1);opacity:0;
+  animation:bloom 4.2s 4.0s cubic-bezier(.2,.75,.2,1) forwards;
+}
+.bloom .petal{bottom:0}
+@keyframes bloom{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.1)}
+  15%{opacity:1}
+  100%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+}
+.bloom .p1{width:75px;height:100px}
+.bloom .p2{width:76px;height:106px}
+.bloom .p3{width:80px;height:108px}
+.bloom .p4{width:76px;height:106px}
+.bloom .p5{width:75px;height:100px}
+.bloom .p6,.bloom .p7{width:65px;height:94px}
+.bloom .p8{width:54px;height:82px}
+
+.text{
+  position:absolute;left:50%;top:59%;
+  transform:translateX(-50%);width:90%;text-align:center;
+  color:#fff;opacity:0;
+}
+.t1{font-size:clamp(17px,4.5vw,30px);letter-spacing:3px;animation:fade 1.5s 7.8s forwards}
+.t2{margin-top:12px;font-size:clamp(13px,3.3vw,22px);letter-spacing:2px;color:#d9b8bd;animation:fade 1.5s 9.2s forwards}
+.t3{margin-top:18px;font-size:clamp(12px,3vw,19px);line-height:1.7;color:#eee;animation:fade 1.5s 11s forwards}
+.names{margin-top:15px;font-size:clamp(14px,3.6vw,24px);letter-spacing:2px;color:#ffb7c2;animation:fade 1.5s 12.8s forwards}
+.final{margin-top:10px;font-family:Arial,sans-serif;font-size:clamp(9px,2.2vw,14px);letter-spacing:1px;color:#888;animation:fade 1.5s 15s forwards}
+@keyframes fade{to{opacity:1}}
+
+.particles{position:absolute;inset:0;pointer-events:none}
+.particles i{
+  position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;
+  opacity:0;animation:float 6s linear infinite;
+}
+@keyframes float{
+  0%{opacity:0;transform:translateY(40px) scale(.5)}
+  20%{opacity:.6}80%{opacity:.25}
+  100%{opacity:0;transform:translateY(-180px) scale(1)}
+}
+.particles i:nth-child(1){left:18%;top:72%;animation-delay:1s}
+.particles i:nth-child(2){left:76%;top:69%;animation-delay:2.4s}
+.particles i:nth-child(3){left:31%;top:58%;animation-delay:3.1s}
+.particles i:nth-child(4){left:67%;top:54%;animation-delay:4.2s}
+.particles i:nth-child(5){left:47%;top:74%;animation-delay:5s}
+.particles i:nth-child(6){left:83%;top:45%;animation-delay:1.8s}
+
+.watermark{
+  position:absolute;bottom:14px;left:0;width:100%;text-align:center;
+  font-family:Arial,sans-serif;font-size:10px;color:#444;letter-spacing:1px;
+}
+.replay{
+  position:absolute;right:14px;top:14px;border:1px solid #333;background:#090909;
+  color:#aaa;border-radius:20px;padding:7px 12px;font-size:11px;opacity:0;
+  animation:showBtn 1s 18s forwards;cursor:pointer
+}
+@keyframes showBtn{to{opacity:.75}}
+</style>
+</head>
+<body>
+<div class="scene" id="scene">
+  <div class="glow"></div>
+
+  <div class="particles">
+    <i></i><i></i><i></i><i></i><i></i><i></i>
+  </div>
+
+  <div class="rose-wrap">
+    <div class="bud">
+      <div class="petal p1"></div><div class="petal p2"></div><div class="petal p3"></div>
+      <div class="petal p4"></div><div class="petal p5"></div><div class="petal p6"></div>
+      <div class="petal p7"></div><div class="petal p8"></div>
+    </div>
+
+    <div class="bloom">
+      <div class="petal p1"></div><div class="petal p2"></div><div class="petal p3"></div>
+      <div class="petal p4"></div><div class="petal p5"></div><div class="petal p6"></div>
+      <div class="petal p7"></div><div class="petal p8"></div>
+    </div>
+
+    <div class="stem"></div>
+    <div class="leaf l1"></div><div class="leaf l2"></div>
+  </div>
+
+  <div class="text">
+    <div class="t1">We miss you… 🤍</div>
+    <div class="t2">Seyoung Ma’am &amp; Suin Ma’am</div>
+    <div class="t3">Even though you’ve gone back to Korea,<br>you’ll always stay in our memories.</div>
+    <div class="names">Thank you for everything. 🌹</div>
+    <div class="final">You will always be remembered.</div>
+  </div>
+
+  <div class="watermark">A little message from your students</div>
+  <button class="replay" onclick="location.reload()">Replay ↻</button>
+</div>
+</body>
+</html>
